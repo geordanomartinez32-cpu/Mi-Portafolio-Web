@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CustomCursor from '../components/CustomCursor.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
+import Hero from '../components/Hero.jsx';
+import BrandingSection from '../components/BrandingSection.jsx';
+import SocialSection from '../components/SocialSection.jsx';
+import BrandGallery from '../components/BrandGallery.astro';
+import PortfolioCarousel from '../components/PortfolioCarousel.astro';
+import AboutSection from '../components/AboutSection.jsx';
+---
+
+<Layout title="Geordano Martínez Brito | Tecnólogo Multimedia - Portafolio">
+	<CustomCursor client:load />
+	<ThemeToggle client:load />
+
+	<a href="/" class="fixed top-6 left-6 z-40 px-4 py-2 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md rounded-full text-sm font-medium border border-zinc-200 dark:border-zinc-800 hover:border-zinc-950 dark:hover:border-zinc-50 transition-all">
+		← Sobre mí
+	</a>
+
+	<main class="w-full relative">
+		<Hero client:load />
+		<BrandingSection client:load />
+		<SocialSection client:load />
+		<BrandGallery />
+		<PortfolioCarousel />
+		<AboutSection client:load />
+		
+	</main>
+</Layout>

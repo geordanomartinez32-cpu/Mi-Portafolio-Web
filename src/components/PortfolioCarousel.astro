@@ -1,0 +1,529 @@
+---
+const imageFiles = import.meta.glob<{ default: { src: string } }>('../assets/WEBSITE/*.JPG', { eager: true });
+const imageMap: Record<string, string> = {};
+for (const [path, mod] of Object.entries(imageFiles)) {
+  const fileName = path.split('/').pop() || '';
+  imageMap[fileName] = mod.default.src;
+}
+
+const projects = [
+  {
+    title: "Bufete Caspr",
+    description: "Firma legal dedicada a la estructuración de activos, protección patrimonial y gestión sucesoral en Puerto Rico. Estrategias sólidas y confiables.",
+    link: "http://abogadocaspr.infomediawebhosting.net",
+    image: imageMap["abogadocaspr.JPG"] || ""
+  },
+  {
+    title: "Senescencia Home",
+    description: "Hogar de envejecientes que brinda atención especializada 24/7. Ofrecemos un entorno seguro y familiar con un trato digno para la tercera edad.",
+    link: "https://senescenciahome.com/",
+    image: imageMap["hogar-envegecientes.JPG"] || ""
+  },
+  {
+    title: "Casa de Salud del Este",
+    description: "Centro especializado en cuidado prolongado de adultos mayores de 60 años, con supervisión de enfermería continua y apoyo en salud física y mental.",
+    link: "https://casadesaluddeleste.com/",
+    image: imageMap["casadesaluddeleste.JPG"] || ""
+  },
+  {
+    title: "Farmacia Cuquimar",
+    description: "Sirviendo a Cabo Rojo con amor desde 1996. Productos de salud, pruebas rápidas y entrega al hogar totalmente gratis para ti y tu familia.",
+    link: "https://farmaciacuquimar.com/",
+    image: imageMap["Farmacia Cuquimar.JPG"] || ""
+  },
+  {
+    title: "CT Alarmas y Accesorios",
+    description: "Expertos en instalación a domicilio de alarmas, sistemas de audio, iluminación y personalización automotriz con la mayor garantía en Puerto Rico.",
+    link: "https://ctalarmasyaccesorios.com/",
+    image: imageMap["ctalarmasyaccesorios.JPG"] || ""
+  },
+  {
+    title: "Little Brains Academy",
+    description: "Colegio bilingüe en San Juan desde Kinder hasta 6to grado. Fomentamos el desarrollo integral, el aprendizaje activo y un ambiente sumamente familiar.",
+    link: "https://littlebrainsacademypr.com/",
+    image: imageMap["littlebrainsacademypr.JPG"] || ""
+  },
+  {
+    title: "Lucky Panda Restaurant",
+    description: "Restaurante asiático en Caguas que eleva tu experiencia culinaria. Disfruta de una fusión única de sushi, ramen, mofongo y Korean BBQ.",
+    link: "https://luckypandarestaurant.com/",
+    image: imageMap["luckypandarestaurant.JPG"] || ""
+  },
+  {
+    title: "Phoenix Fire Protection",
+    description: "Más de 20 años protegiendo vidas y comunidades. Brindamos servicios confiables en sistemas de protección contra incendios en Puerto Rico y el Caribe.",
+    link: "https://phoenixfireprotectionpr.com/",
+    image: imageMap["fireservice.JPG"] || ""
+  },
+  {
+    title: "Grupo Egos",
+    description: "Clínica de cuidado ginecológico integral para la mujer. Proveemos servicios médicos confiables, confidenciales y con gran calor humano.",
+    link: "https://grupoegospr.com/",
+    image: imageMap["grupoegos-hero.JPG"] || ""
+  },
+  {
+    title: "Wheels PR Corp",
+    description: "Destino principal para la estética de tu auto. Venta de aros, gomas nuevas y pintura de calipers con amplio inventario y opciones de financiamiento.",
+    link: "https://wheelspr-corp.com/",
+    image: imageMap["wheelsPR.JPG"] || ""
+  }
+];
+---
+
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web/src/regular/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<section id="portfolio-section">
+  <div id="blurred-background"></div>
+  <div class="background-overlay"></div>
+
+  <button class="nav-btn prev-btn" id="btn-prev" aria-label="Proyecto anterior">
+    <i class="ph ph-caret-left text-3xl"></i>
+  </button>
+  <button class="nav-btn next-btn" id="btn-next" aria-label="Siguiente proyecto">
+    <i class="ph ph-caret-right text-3xl"></i>
+  </button>
+
+  <div class="carousel-container" id="carousel-track"></div>
+</section>
+
+<script type="application/json" id="projects-data" set:html={JSON.stringify(projects)} />
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const projects = JSON.parse(document.getElementById('projects-data')!.textContent!);
+
+  const macbookSVG = `
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 240 1000 520" style="enable-background:new 0 0 1000 1000;" xml:space="preserve">
+      <g id="background">
+          <rect style="fill:transparent;" width="1000" height="1000" />
+      </g>
+      <g id="shadow">
+          <defs>
+              <filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="156.64" y="712.923" width="686.72" height="26.023">
+                  <feFlood style="flood-color:white;flood-opacity:1" result="back" />
+                  <feBlend in="SourceGraphic" in2="back" mode="normal" />
+              </filter>
+          </defs>
+          <mask maskUnits="userSpaceOnUse" x="156.64" y="712.923" width="686.72" height="26.023" id="SVGID_1_">
+              <g style="filter:url(#Adobe_OpacityMaskFilter);">
+                  <defs>
+                      <filter id="Adobe_OpacityMaskFilter_0" filterUnits="userSpaceOnUse" x="156.64" y="712.923" width="686.72" height="26.023">
+                          <feFlood style="flood-color:white;flood-opacity:1" result="back" />
+                          <feBlend in="SourceGraphic" in2="back" mode="normal" />
+                      </filter>
+                  </defs>
+                  <mask maskUnits="userSpaceOnUse" x="156.64" y="712.923" width="686.72" height="26.023" id="SVGID_1_sub">
+                      <g style="filter:url(#Adobe_OpacityMaskFilter_0);"></g>
+                  </mask>
+                  <radialGradient id="SVGID_0_grad1" cx="918.4625" cy="-23195.4414" r="174.7192" gradientTransform="matrix(2.1505 0 0 0.069 -1475.1536 2326.4199)" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" style="stop-color:#FFFFFF" /><stop offset="0.0851" style="stop-color:#F5F5F5" />
+                      <stop offset="0.229" style="stop-color:#DBDBDB" /><stop offset="0.4141" style="stop-color:#AFAFAF" />
+                      <stop offset="0.6333" style="stop-color:#747474" /><stop offset="0.8784" style="stop-color:#282828" />
+                      <stop offset="1" style="stop-color:#000000" />
+                  </radialGradient>
+                  <path style="mask:url(#SVGID_1_sub);fill:url(#SVGID_0_grad1);" d="M843.36,725.637c0,7.186-122.935,13.309-346.816,13.309s-339.904-5.826-339.904-13.012c0-7.186,116.023-13.012,339.904-13.012S843.36,718.451,843.36,725.637z" />
+              </g>
+          </mask>
+          <radialGradient id="SVGID_0_grad2" cx="918.4625" cy="-23195.4414" r="174.7192" gradientTransform="matrix(2.1505 0 0 0.069 -1475.1536 2326.4199)" gradientUnits="userSpaceOnUse">
+              <stop offset="0" style="stop-color:#000000" /><stop offset="1" style="stop-color:#000000" />
+          </radialGradient>
+          <path style="fill:url(#SVGID_0_grad2);" d="M843.36,725.637c0,7.186-122.935,13.309-346.816,13.309s-339.904-5.826-339.904-13.012c0-7.186,116.023-13.012,339.904-13.012S843.36,718.451,843.36,725.637z" />
+      </g>
+      <g id="object">
+          <g>
+              <g>
+                  <g>
+                      <linearGradient id="SVGID_base1" gradientUnits="userSpaceOnUse" x1="503.3122" y1="701.1436" x2="503.3122" y2="267.9303">
+                          <stop offset="0" style="stop-color:#585757" /><stop offset="0.0936" style="stop-color:#605F5F" /><stop offset="0.2383" style="stop-color:#757575" />
+                          <stop offset="0.415" style="stop-color:#989898" /><stop offset="0.447" style="stop-color:#9F9F9F" /><stop offset="1" style="stop-color:#828181" />
+                      </linearGradient>
+                      <path style="fill:url(#SVGID_base1);" d="M812.374,267.93H194.295c-11.076,0-20.057,8.858-20.057,19.782v413.431h2.867V284.881c0-0.873,0.068-1.732,0.198-2.572c0.041-0.28,0.092-0.556,0.15-0.832c0.058-0.273,0.12-0.546,0.191-0.816c0.072-0.27,0.147-0.539,0.232-0.802c0.711-2.251,1.886-4.301,3.414-6.04c0.178-0.206,0.362-0.405,0.554-0.6c0.092-0.098,0.188-0.192,0.287-0.29c0.875-0.859,1.842-1.631,2.884-2.292c0.349-0.219,0.704-0.428,1.07-0.624c0.362-0.195,0.735-0.378,1.114-0.546c0,0,0-0.003,0.003-0.003c0.253-0.111,0.509-0.216,0.765-0.317c0,0,0-0.004,0.004-0.004c1.945-0.755,4.067-1.173,6.281-1.173h618.079c2.953,0,5.738,0.742,8.167,2.043c0.362,0.195,0.721,0.404,1.07,0.624c0.461,0.293,0.909,0.61,1.343,0.94c0.003,0.003,0.003,0.003,0.003,0.003c0.215,0.168,0.427,0.34,0.632,0.516c0.003,0,0.003,0,0.003,0.003c0.311,0.266,0.612,0.543,0.902,0.829c0.099,0.098,0.195,0.192,0.287,0.29c0.191,0.195,0.376,0.394,0.554,0.6c2.607,2.966,4.186,6.836,4.186,11.062v416.263h2.905V286.469C831.737,276.124,823.026,267.93,812.374,267.93z" />
+                      <linearGradient id="SVGID_base2" gradientUnits="userSpaceOnUse" x1="503.2918" y1="287.7117" x2="503.2918" y2="265.1015">
+                          <stop offset="0" style="stop-color:#030303" /><stop offset="0.2805" style="stop-color:#060606" /><stop offset="0.4483" style="stop-color:#0E0E0E" />
+                          <stop offset="0.5865" style="stop-color:#1C1C1C" /><stop offset="0.7086" style="stop-color:#303030" /><stop offset="0.8201" style="stop-color:#4B4B4B" />
+                          <stop offset="0.9223" style="stop-color:#6A6A6A" /><stop offset="1" style="stop-color:#888888" />
+                      </linearGradient>
+                      <path style="fill:url(#SVGID_base2);" d="M174.197,284.884c0-10.924,8.981-19.782,20.057-19.782h618.079c11.076,0,20.053,8.858,20.053,19.782v1.584c-0.649-10.345-9.36-18.538-20.012-18.538H194.295c-11.076,0-20.057,8.858-20.057,19.782L174.197,284.884z" />
+                      <g>
+                          <rect x="177.105" y="689.568" style="fill:#080808;" width="652.376" height="11.575" />
+                          <path style="fill:#080808;" d="M829.481,284.976v404.592H177.105V284.976c0-9.378,7.693-17.007,17.148-17.007h618.079C821.788,267.969,829.481,275.598,829.481,284.976z" />
+                          <polygon style="fill:#474747;" points="832.386,701.144 832.386,702.202 829.481,702.202 829.481,702.199 177.105,702.199 177.105,702.202 174.238,702.202 174.238,701.144" />
+                      </g>
+                  </g>
+                  <g>
+                      <g>
+                          <g>
+                              <linearGradient id="SVGID_base3" gradientUnits="userSpaceOnUse" x1="93.9743" y1="708.9597" x2="500" y2="708.9597">
+                                  <stop offset="0" style="stop-color:#000000" /><stop offset="0.0139" style="stop-color:#5E5C5C" /><stop offset="0.0371" style="stop-color:#292827" /><stop offset="0.0487" style="stop-color:#131312" /><stop offset="0.0624" style="stop-color:#1B1B1A" /><stop offset="0.0836" style="stop-color:#31302F" /><stop offset="0.0909" style="stop-color:#3A3938" /><stop offset="1" style="stop-color:#787775" />
+                              </linearGradient>
+                              <rect x="93.974" y="702.815" style="fill:url(#SVGID_base3);" width="406.026" height="12.29" />
+                              <linearGradient id="SVGID_base4" gradientUnits="userSpaceOnUse" x1="93.9743" y1="702.5084" x2="906.0257" y2="702.5084">
+                                  <stop offset="0.0055" style="stop-color:#D5D5D5" /><stop offset="0.0639" style="stop-color:#7A7776" /><stop offset="0.5025" style="stop-color:#CBC9C7" /><stop offset="0.8664" style="stop-color:#7A7776" /><stop offset="0.8711" style="stop-color:#7D7A79" /><stop offset="0.9262" style="stop-color:#9F9D9D" /><stop offset="0.9711" style="stop-color:#B3B3B3" /><stop offset="1" style="stop-color:#BBBBBB" />
+                              </linearGradient>
+                              <rect x="93.974" y="702.202" style="fill:url(#SVGID_base4);" width="812.051" height="0.613" />
+                              <linearGradient id="SVGID_base5" gradientUnits="userSpaceOnUse" x1="500" y1="708.9597" x2="906.0257" y2="708.9597">
+                                  <stop offset="0" style="stop-color:#787775" /><stop offset="0.9091" style="stop-color:#3A3938" /><stop offset="0.9164" style="stop-color:#31302F" /><stop offset="0.9376" style="stop-color:#1B1B1A" /><stop offset="0.9513" style="stop-color:#131312" /><stop offset="0.9629" style="stop-color:#292827" /><stop offset="0.9861" style="stop-color:#5E5C5C" /><stop offset="1" style="stop-color:#000000" />
+                              </linearGradient>
+                              <rect x="500" y="702.815" style="fill:url(#SVGID_base5);" width="406.026" height="12.29" />
+                          </g>
+                          <g>
+                              <linearGradient id="SVGID_base6" gradientUnits="userSpaceOnUse" x1="93.9743" y1="708.5968" x2="500" y2="708.5968">
+                                  <stop offset="0" style="stop-color:#080707" /><stop offset="0.0139" style="stop-color:#838180" /><stop offset="0.0206" style="stop-color:#6E6C6B" /><stop offset="0.0395" style="stop-color:#373535" /><stop offset="0.0487" style="stop-color:#212020" /><stop offset="0.06" style="stop-color:#292828" /><stop offset="0.0776" style="stop-color:#3F3D3D" /><stop offset="0.0909" style="stop-color:#545252" /><stop offset="1" style="stop-color:#A5A3A1" />
+                              </linearGradient>
+                              <rect x="93.974" y="702.815" style="fill:url(#SVGID_base6);" width="406.026" height="11.564" />
+                              <linearGradient id="SVGID_base7" gradientUnits="userSpaceOnUse" x1="500" y1="708.5968" x2="906.0257" y2="708.5968">
+                                  <stop offset="0" style="stop-color:#A5A3A1" /><stop offset="0.9091" style="stop-color:#545252" /><stop offset="0.9224" style="stop-color:#3F3D3D" /><stop offset="0.94" style="stop-color:#292828" /><stop offset="0.9513" style="stop-color:#212020" /><stop offset="0.9605" style="stop-color:#373535" /><stop offset="0.9794" style="stop-color:#6E6C6B" /><stop offset="0.9861" style="stop-color:#838180" /><stop offset="1" style="stop-color:#080707" />
+                              </linearGradient>
+                              <rect x="500" y="702.815" style="fill:url(#SVGID_base7);" width="406.026" height="11.564" />
+                          </g>
+                          <linearGradient id="SVGID_base8" gradientUnits="userSpaceOnUse" x1="442.2089" y1="706.9103" x2="557.7911" y2="706.9103">
+                              <stop offset="0" style="stop-color:#1A1A19" /><stop offset="0.0395" style="stop-color:#333030" /><stop offset="0.514" style="stop-color:#757372" /><stop offset="0.9628" style="stop-color:#333030" /><stop offset="1" style="stop-color:#1A1A19" />
+                          </linearGradient>
+                          <path style="fill:url(#SVGID_base8);" d="M557.791,702.205c0,2.597-1.048,4.951-2.758,6.653c-1.701,1.701-4.048,2.758-6.653,2.758h-96.769c-5.193,0-9.403-4.218-9.403-9.411H557.791z" />
+                          <defs>
+                              <filter id="Adobe_OpacityMaskFilter_1" filterUnits="userSpaceOnUse" x="441.753" y="702.205" width="116.494" height="10.104">
+                                  <feFlood style="flood-color:white;flood-opacity:1" result="back" />
+                                  <feBlend in="SourceGraphic" in2="back" mode="normal" />
+                              </filter>
+                          </defs>
+                          <mask maskUnits="userSpaceOnUse" x="441.753" y="702.205" width="116.494" height="10.104" id="SVGID_base9">
+                              <g style="filter:url(#Adobe_OpacityMaskFilter_1);"></g>
+                          </mask>
+                          <linearGradient id="SVGID_base10" gradientUnits="userSpaceOnUse" x1="441.7532" y1="707.2571" x2="558.2468" y2="707.2571">
+                              <stop offset="4.122200e-04" style="stop-color:#CCCCCC" /><stop offset="0.5247" style="stop-color:#B3B3B3" /><stop offset="0.7671" style="stop-color:#B5B5B5" /><stop offset="0.891" style="stop-color:#BDBDBD" /><stop offset="0.988" style="stop-color:#CACACA" /><stop offset="1" style="stop-color:#CCCCCC" />
+                          </linearGradient>
+                          <path style="mask:url(#SVGID_base9);fill:url(#SVGID_base10);" d="M557.795,702.205c0,2.597-1.048,4.951-2.758,6.653c-1.701,1.701-4.048,2.758-6.653,2.758h-96.769c-5.193,0-9.403-4.218-9.403-9.411h-0.46v0.702c0,5.193,4.217,9.403,9.411,9.403h97.672c5.201,0,9.411-4.209,9.411-9.403v-0.702H557.795z" />
+                      </g>
+                      <linearGradient id="SVGID_base11" gradientUnits="userSpaceOnUse" x1="441.7532" y1="707.2571" x2="558.2468" y2="707.2571">
+                          <stop offset="4.122200e-04" style="stop-color:#C8C8C8" /><stop offset="0.5247" style="stop-color:#CFCFCF" /><stop offset="0.8721" style="stop-color:#CDCDCD" /><stop offset="1" style="stop-color:#C8C8C8" />
+                      </linearGradient>
+                      <path style="fill:url(#SVGID_base11);" d="M557.795,702.205c0,2.597-1.048,4.951-2.758,6.653c-1.701,1.701-4.048,2.758-6.653,2.758h-96.769c-5.193,0-9.403-4.218-9.403-9.411h-0.46v0.702c0,5.193,4.217,9.403,9.411,9.403h97.672c5.201,0,9.411-4.209,9.411-9.403v-0.702H557.795z" />
+                  </g>
+                  <linearGradient id="SVGID_base12" gradientUnits="userSpaceOnUse" x1="500" y1="725.9345" x2="500" y2="715.1045">
+                      <stop offset="0" style="stop-color:#080707" /><stop offset="0.7389" style="stop-color:#4D4B4A" /><stop offset="0.8203" style="stop-color:#4A4847" /><stop offset="0.8873" style="stop-color:#403E3D" /><stop offset="0.9491" style="stop-color:#2E2E2D" /><stop offset="1" style="stop-color:#1A1A1A" />
+                  </linearGradient>
+                  <path style="fill:url(#SVGID_base12);" d="M93.974,715.104c28.551,7.179,58.286,10.83,88.194,10.83H500h317.831c29.908,0,59.644-3.651,88.194-10.83H500H93.974z" />
+              </g>
+          </g>
+          <rect x="190.6" y="292.615" style="fill:#000000;" width="625.382" height="386.948" />
+      </g>
+  </svg>
+  `;
+
+  let currentIndex = 0;
+  const totalProjects = projects.length;
+  const track = document.getElementById('carousel-track');
+  const bgContainer = document.getElementById('blurred-background');
+
+  function renderProjects() {
+    track!.innerHTML = '';
+
+    projects.forEach((project: any, index: number) => {
+      const item = document.createElement('div');
+      item.className = 'project-item hidden-item';
+      item.dataset.index = String(index);
+
+      const placeholderUrl = `https://placehold.co/800x500/111/fff?text=${encodeURIComponent(project.title)}`;
+
+      item.innerHTML = `
+          <div class="project-info">
+              <h3 class="text-3xl md:text-5xl font-bold mb-3 tracking-tight">${project.title}</h3>
+              <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed px-4">
+                  ${project.description}
+              </p>
+          </div>
+
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="w-full relative block" aria-label="Visitar ${project.title}">
+              <div class="macbook-svg-container">
+                  ${macbookSVG}
+                  <div class="macbook-screen-content shadow-[inset_0px_0px_10px_rgba(0,0,0,0.8)]">
+                      <img
+                          src="${project.image}"
+                          alt="${project.title}"
+                          onerror="this.onerror=null; this.src='${placeholderUrl}';"
+                      >
+                  </div>
+              </div>
+          </a>
+          
+          <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="visit-btn mt-4 md:mt-8 px-6 py-3 bg-white/10 hover:bg-white text-white hover:text-black border border-white/30 backdrop-blur-md rounded-full font-bold transition-all duration-300 flex items-center gap-2 text-xs md:text-sm uppercase tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]" aria-label="Visitar sitio web ${project.title}">
+             Visitar Sitio <i class="ph ph-arrow-right text-lg"></i>
+          </a>
+      `;
+
+      item.addEventListener('click', (e) => {
+        if (!item.classList.contains('active')) {
+          e.preventDefault();
+          goToSlide(index);
+        }
+      });
+
+      track!.appendChild(item);
+    });
+
+    updateCarousel();
+  }
+
+  function updateCarousel() {
+    const items = document.querySelectorAll('.project-item');
+
+    const prevIndex = (currentIndex - 1 + totalProjects) % totalProjects;
+    const nextIndex = (currentIndex + 1) % totalProjects;
+
+    items.forEach((item, index) => {
+      item.classList.remove('active', 'prev', 'next', 'hidden-item');
+
+      if (index === currentIndex) {
+        item.classList.add('active');
+      } else if (index === prevIndex) {
+        item.classList.add('prev');
+      } else if (index === nextIndex) {
+        item.classList.add('next');
+      } else {
+        item.classList.add('hidden-item');
+      }
+    });
+
+    const currentProject = projects[currentIndex];
+    const placeholderUrl = `https://placehold.co/100x100/111/111?text=+`;
+
+    const tempImg = new Image();
+    tempImg.src = currentProject.image;
+    tempImg.onload = () => { bgContainer!.style.backgroundImage = `url('${currentProject.image}')`; };
+    tempImg.onerror = () => { bgContainer!.style.backgroundImage = `url('${placeholderUrl}')`; };
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % totalProjects;
+    updateCarousel();
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + totalProjects) % totalProjects;
+    updateCarousel();
+  }
+
+  function goToSlide(index: number) {
+    currentIndex = index;
+    updateCarousel();
+  }
+
+  document.getElementById('btn-next')!.addEventListener('click', nextSlide);
+  document.getElementById('btn-prev')!.addEventListener('click', prevSlide);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  document.getElementById('portfolio-section')!.addEventListener('touchstart', (e) => {
+    touchStartX = (e as TouchEvent).changedTouches[0].screenX;
+  }, { passive: true });
+
+  document.getElementById('portfolio-section')!.addEventListener('touchend', (e) => {
+    touchEndX = (e as TouchEvent).changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) nextSlide();
+    if (touchEndX - touchStartX > 50) prevSlide();
+  }, { passive: true });
+
+  renderProjects();
+});
+</script>
+
+<style is:global>
+  #portfolio-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+  }
+
+  #blurred-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px);
+    transform: scale(1.1);
+    transition: background-image 0.8s ease-in-out;
+    z-index: 1;
+  }
+
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 2;
+  }
+
+  .carousel-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-item {
+    position: absolute;
+    transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 85vw;
+    max-width: 1100px;
+  }
+
+  .project-item.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 30;
+    pointer-events: auto;
+  }
+
+  .project-item.prev {
+    opacity: 0.5;
+    transform: translateX(-40vw) scale(0.25);
+    z-index: 10;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .project-item.next {
+    opacity: 0.5;
+    transform: translateX(40vw) scale(0.25);
+    z-index: 10;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .project-item.hidden-item {
+    opacity: 0;
+    transform: translateX(0) scale(0.1);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .macbook-svg-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 520;
+  }
+
+  .macbook-svg-container svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .macbook-screen-content {
+    position: absolute;
+    top: 10.118%;
+    left: 19.06%;
+    width: 62.5382%;
+    height: 74.413%;
+    z-index: 15;
+    overflow: hidden;
+    background-color: #000;
+  }
+
+  .macbook-screen-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 3s ease;
+  }
+
+  .project-item.active .macbook-screen-content:hover img {
+    transform: translateY(-5%);
+  }
+
+  .project-info {
+    text-align: center;
+    color: white;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.5s ease 0.2s;
+    margin-bottom: 2%;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    width: 100%;
+  }
+
+  .project-item.active .project-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .visit-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease 0.4s;
+    pointer-events: none;
+  }
+
+  .project-item.active .visit-btn {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 40;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .prev-btn { left: 4%; }
+  .next-btn { right: 4%; }
+
+  @media (max-width: 768px) {
+    .project-item { width: 95vw; }
+    .project-item.prev { transform: translateX(-35vw) scale(0.3); opacity: 0.3; }
+    .project-item.next { transform: translateX(35vw) scale(0.3); opacity: 0.3; }
+    .project-info h3 { font-size: 1.8rem; }
+    .project-info p { font-size: 0.9rem; padding: 0 15px; }
+    .nav-btn { width: 45px; height: 45px; }
+    .macbook-svg-container { margin-top: 20px; }
+  }
+</style>
